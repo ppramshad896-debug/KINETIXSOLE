@@ -21,7 +21,7 @@ const INITIAL_CONFIG: StorefrontConfig = {
   heroMediaUrl: '',
   privacyPolicy: '',
   currency: 'USD',
-  googleClientId: '',
+  googleClientId: '',googleClientId: import.meta.env.VITE_GOOGLE_CLIENT_ID,
   gateways: {
     stripeConfigured: false,
     stripePublishableKey: '',
