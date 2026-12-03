@@ -1,0 +1,6 @@
+{
+  "name": "KINETIC SOLE",
+  "description": "Custom footwear house and engineered performance sneaker storefront. Designed from the ground up in Austin and Kochi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

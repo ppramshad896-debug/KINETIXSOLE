@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --ks-bg-primary: #07070A;
+  --ks-bg-deep: #05070F;
+  --ks-bg-navy: #0D1330;
+  --ks-surface-card: #202023;
+  --ks-ink-light: #F8F6F3;
+  --ks-ink-muted: #9CA3AF;
+  --ks-hairline: rgba(248, 246, 243, 0.14);
+  --ks-accent: #BADCE4;
+  --ks-accent-soft: rgba(186, 220, 228, 0.16);
+  --ks-accent-glow: rgba(186, 220, 228, 0.24);
+  --ks-accent-contrast: #07070A;
+}
+
+@layer base {
+  html {
+    background-color: #07070A;
+    color: #F8F6F3;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #07070A;
+    color: #F8F6F3;
+    overflow-x: clip;
+  }
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.font-ui {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-metric {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.ks-hairline {
+  border-color: rgba(248, 246, 243, 0.14);
+}
+
+/* Studio Title Sheen Sweep */
+@keyframes ks-sheen-sweep {
+  0% {
+    background-position: 140% 50%;
+  }
+  55%, 100% {
+    background-position: -40% 50%;
+  }
+}
+
+.ks-sheen-title {
+  background-image: linear-gradient(
+    110deg,
+    #F8F6F3 0%,
+    #F8F6F3 38%,
+    var(--ks-accent) 50%,
+    #F8F6F3 62%,
+    #F8F6F3 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ks-sheen-sweep 7.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Studio ambient drifting shapes */
+@keyframes ks-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(42px, -28px, 0) scale(1.06);
+  }
+}
+
+@keyframes ks-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-38px, 34px, 0) scale(0.95);
+  }
+}
+
+.ks-drift-a {
+  animation: ks-drift-a 19s ease-in-out infinite;
+}
+
+.ks-drift-b {
+  animation: ks-drift-b 23s ease-in-out infinite;
+}
+
+/* Rare fluorescent-style flicker on thin vertical streaks */
+@keyframes ks-streak-flicker {
+  0%, 84%, 88%, 92%, 100% {
+    opacity: 0.24;
+  }
+  85%, 90% {
+    opacity: 0.65;
+  }
+  86% {
+    opacity: 0.1;
+  }
+}
+
+.ks-streak-a {
+  animation: ks-streak-flicker 11s linear infinite;
+}
+
+.ks-streak-b {
+  animation: ks-streak-flicker 15.5s linear infinite 4.2s;
+}
+
+/* Solid button hover light sweep */
+.ks-btn-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.ks-btn-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.ks-btn-sweep:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-sheen-title,
+  .ks-drift-a,
+  .ks-drift-b,
+  .ks-streak-a,
+  .ks-streak-b {
+    animation: none !important;
+  }
+  .ks-sheen-title {
+    color: #F8F6F3;
+    background-image: none;
+  }
+}
